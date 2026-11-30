@@ -1,0 +1,17 @@
+{%- comment -%}
+  Prints each Markdown image's title, ![alt](file "title"), as a visible caption.
+  An image without a title is left alone. Parameter: content (rendered HTML)
+{%- endcomment -%}
+{%- assign parts = include.content | split: '<img ' -%}
+{%- for part in parts -%}
+{%- if forloop.first -%}{{ part }}{%- continue -%}{%- endif -%}
+{%- assign tag = part | split: '/>' | first -%}
+{%- assign tail = part | remove_first: tag | remove_first: '/>' -%}
+{%- if tag contains ' title="' -%}
+{%- assign caption = tag | split: ' title="' | last | split: '"' | first -%}
+{%- capture title_attr %} title="{{ caption }}"{% endcapture -%}
+<span class="figure"><img {{ tag | remove_first: title_attr }}/><span class="caption">{{ caption }}</span></span>{{ tail }}
+{%- else -%}
+<img {{ part }}
+{%- endif -%}
+{%- endfor -%}

@@ -1,0 +1,11 @@
+_site/
+.jekyll-cache/
+.sass-cache/
+.jekyll-metadata
+.DS_Store
+
+# Full-size photo originals: large, and they contain GPS coordinates
+assets/images/**/archived/
+assets/images/**/IMG_*
+assets/images/k6jca-directional-coupler/directional_coupler_built.png
+assets/images/k6jca-directional-coupler/directional_coupler_*s21*.png

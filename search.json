@@ -1,0 +1,6 @@
+---
+layout: null
+---
+[{% for p in site.projects %}{% capture text %}{% include captions.html content=p.content %}{% endcapture %}
+{"title": {{ p.title | jsonify }}, "url": {{ p.url | jsonify }}, "subjects": {{ p.subjects | join: ", " | jsonify }}, "text": {{ text | replace: "<", " <" | strip_html | normalize_whitespace | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+]

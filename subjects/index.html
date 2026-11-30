@@ -1,0 +1,13 @@
+---
+title: Subjects
+---
+<h1>Subjects</h1>
+{% assign all = "" | split: "" %}
+{% for p in site.projects %}{% assign all = all | concat: p.subjects %}{% endfor %}
+{% assign names = all | uniq | sort_natural %}
+{% for s in names %}
+<h2 id="{{ s | slugify }}">{{ s | escape }}</h2>
+<ul>
+  {% for p in site.projects %}{% if p.subjects contains s %}<li><a href="{{ p.url }}">{{ p.title | escape }}</a></li>{% endif %}{% endfor %}
+</ul>
+{% endfor %}
