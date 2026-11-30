@@ -4,7 +4,7 @@ summary:   My build of the HF Tandem directional coupler described by K6JCA.
 subjects:  [Directional Couplers, Test Equipment, K6JCA]
 posted:    2026-07-24
 image:     /assets/images/k6jca-directional-coupler/directional_coupler_built.jpg
-published: false
+published: true
 ---
 
 I built the [K6JCA "Tandem" Directional Coupler](https://k6jca.blogspot.com/2015/01/building-hf-directional-coupler.html).
