@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.summary | default: site.description | escape }}">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+{% assign projects = site.projects | sort: "posted" | reverse %}
+<header class="masthead">
+  <a class="callsign" href="/">{{ site.title }}</a>
+  <span>{{ site.description }}</span>
+</header>
+<div class="columns">
+  <main>
+{{ content }}
+  </main>
+  <aside>
+    <form action="/search/" method="get" role="search">
+      <label for="q">Search</label>
+      <div class="searchrow">
+        <input id="q" type="search" name="q" autocomplete="off">
+        <button type="submit">Go</button>
+      </div>
+    </form>
+
+    {% if projects.size > 0 %}
+    <h2>Projects</h2>
+    <ul>
+      {% for p in projects %}<li><a href="{{ p.url }}">{{ p.title | escape }}</a></li>
+      {% endfor %}
+    </ul>
+
+    <h2>Subjects</h2>
+    {% assign all = "" | split: "" %}
+    {% for p in projects %}{% assign all = all | concat: p.subjects %}{% endfor %}
+    {% assign names = all | uniq | sort_natural %}
+    <ul>
+      {% for s in names %}{% assign n = all | where_exp: "x", "x == s" | size %}<li><a href="/subjects/#{{ s | slugify }}">{{ s | escape }}</a> ({{ n }})</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </aside>
+</div>
+</body>
+</html>
