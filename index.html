@@ -1,10 +1,15 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>WB3ERS</title>
-</head>
-<body>
-  <h1>WB3ERS Test page</h1>
-  <p>Website coming very soon 4</p>
-</body>
-</html>
+---
+---
+<p><img src="/assets/images/home_page/wb3ers_shack.jpg" width="1600" height="923" alt="The WB3ERS shack: a workbench with test equipment, and radios on a shelf"></p>
+
+{% assign projects = site.projects | sort: "posted" | reverse %}
+{% for p in projects %}
+<article class="entry">
+  {% if p.posted %}<p class="date">{{ p.posted | date: "%B %-d, %Y" }}</p>{% endif %}
+  <h1><a href="{{ p.url }}">{{ p.title | escape }}</a></h1>
+  {% if p.image %}<a href="{{ p.url }}"><img src="{{ p.image }}" alt=""></a>{% endif %}
+  <p>{{ p.summary | escape }}</p>
+</article>
+{% else %}
+<p>The first project is being written up.</p>
+{% endfor %}

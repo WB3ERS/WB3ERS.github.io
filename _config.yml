@@ -1,0 +1,15 @@
+title: WB3ERS
+description: Amateur radio projects
+url: https://wb3ers.net
+markdown: kramdown
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope: { path: "", type: projects }
+    values: { layout: project, subjects: [] }
+  - scope: { path: "" }
+    values: { layout: default }
