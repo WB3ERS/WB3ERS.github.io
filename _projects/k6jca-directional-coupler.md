@@ -11,18 +11,6 @@ I built the [K6JCA "Tandem" Directional Coupler](https://k6jca.blogspot.com/2015
 
 ## The K6JCA design
 
-![Schematic of the tandem directional coupler][directional-coupler-schematic]
-
-**Note: This image has been copied from the K6JCA web site and modified.**
-
-The `REF` port on the original image is changed to `REV`. No doubt, `REF` is meant to indicate
-reflected signal. To me, that is easy to confuse with 'reference' signal. I renamed it to
-indicate the reverse signal.
-
-I added dots for the transformer winding polarities. If you dig into the K6JCA Tandem coupler discussion,
-you will find that his markings are the opposite of mine. What is important is that consistency be
-maintained once polarity is decided.
-
 - [Building an HF Directional Coupler](https://k6jca.blogspot.com/2015/01/building-hf-directional-coupler.html),
 - [Notes on Directional Couplers for HF](https://k6jca.blogspot.com/2015/01/notes-on-directional-couplers-for-hf.html).
 
