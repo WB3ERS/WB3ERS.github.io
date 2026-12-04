@@ -42,6 +42,11 @@
       {% endfor %}
     </ul>
     {% endif %}
+
+    {% if site.email %}
+    <h2>Contact</h2>
+    <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    {% endif %}
   </aside>
 </div>
 </body>
