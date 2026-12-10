@@ -1,0 +1,27 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="utf-8"?>
+{% assign projects = site.projects | sort: "posted" | reverse %}
+<feed xmlns="http://www.w3.org/2005/Atom" xml:base="{{ site.url }}/">
+  <title>{{ site.title | xml_escape }}</title>
+  <subtitle>{{ site.description | xml_escape }}</subtitle>
+  <link href="{{ site.url }}/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="{{ site.url }}/" rel="alternate" type="text/html"/>
+  <id>{{ site.url }}/</id>
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  <author><name>{{ site.title | xml_escape }}</name></author>
+{% for p in projects %}
+  <entry>
+    <title>{{ p.title | xml_escape }}</title>
+    <link href="{{ site.url }}{{ p.url }}" rel="alternate" type="text/html"/>
+    <id>{{ site.url }}{{ p.url }}</id>
+    <published>{{ p.posted | date_to_xmlschema }}</published>
+    <updated>{{ p.posted | date_to_xmlschema }}</updated>
+    <summary>{{ p.summary | xml_escape }}</summary>
+{% for s in p.subjects %}    <category term="{{ s | xml_escape }}"/>
+{% endfor %}    <content type="html">{{ p.content | xml_escape }}</content>
+  </entry>
+{% endfor %}
+</feed>
