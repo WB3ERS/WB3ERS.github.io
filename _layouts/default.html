@@ -40,7 +40,7 @@
     {% if projects.size > 0 %}
     <h2>Projects</h2>
     <ul>
-      {% for p in projects %}<li><a href="{{ p.url }}">{{ p.title | escape }}</a></li>
+      {% for p in projects %}{% if p.parent %}{% continue %}{% endif %}<li><a href="{{ p.url }}">{{ p.title | escape }}</a>{% include subprojects.html parent=p.url %}</li>
       {% endfor %}
     </ul>
 

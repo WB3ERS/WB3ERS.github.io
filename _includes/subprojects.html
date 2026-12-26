@@ -1,0 +1,12 @@
+{%- comment -%}
+  Lists the sub-projects of a project, newest first; prints nothing if there are none.
+  A sub-project names its project in front matter, e.g. parent: /projects/repeaters/
+  Parameter: parent (URL of the project)
+{%- endcomment -%}
+{%- assign sorted = site.projects | sort: "posted" | reverse -%}
+{%- assign found = false -%}
+{%- for sub in sorted -%}{%- if sub.parent == include.parent -%}
+{%- unless found -%}<ul>{%- assign found = true -%}{%- endunless -%}
+<li><a href="{{ sub.url }}">{{ sub.title | escape }}</a></li>
+{%- endif -%}{%- endfor -%}
+{%- if found -%}</ul>{%- endif -%}
